@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "Campus Lost and Found API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8000" }],
+  "item": [
+    {
+      "name": "Student/Admin login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@sai.edu\",\n  \"password\": \"admin123\"\n}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Student registration",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Student\",\n  \"email\": \"newstudent@sai.edu\",\n  \"password\": \"securepass123\"\n}" },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Admin overview",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/overview" }
+    },
+    {
+      "name": "List all items",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items" }
+    },
+    {
+      "name": "Search lost documents",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items?search=library&category=Documents&status=lost" }
+    },
+    {
+      "name": "Create lost item",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Black Wireless Earbuds\",\n  \"description\": \"Small black earbuds in a green charging case\",\n  \"category\": \"Electronics\",\n  \"location\": \"Central Library, 2nd floor\",\n  \"status\": \"lost\",\n  \"date_reported\": \"2026-11-27\",\n  \"reporter_name\": \"Student Name\",\n  \"reporter_contact\": \"student@example.com\"\n}" },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "Get item details",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items/1" }
+    },
+    {
+      "name": "Submit a claim",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"claimant_name\": \"Claimant Name\",\n  \"claimant_contact\": \"claimant@example.com\",\n  \"proof_description\": \"The charging case has a serial number and was purchased last month.\"\n}" },
+        "url": "{{baseUrl}}/api/items/1/claims"
+      }
+    },
+    {
+      "name": "Resolve item",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"resolved\"\n}" },
+        "url": "{{baseUrl}}/api/items/1"
+      }
+    },
+    {
+      "name": "Delete item",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/items/1" }
+    }
+  ]
+}

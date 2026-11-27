@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lost & Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/premium.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Campus Lost and Found home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.2 6.4 3.5-6.4 3.5-6.4-3.5L12 4.2ZM5 9l6 3.3v7.1l-6-3.3V9Zm8 10.4v-7.1l6-3.3v7.1l-6 3.3Z"/></svg></span>
+      <span><strong>Campus</strong><small>Lost &amp; Found</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="all">Browse items</button>
+      <button class="nav-link" data-view="lost">Lost</button>
+      <button class="nav-link" data-view="found">Found</button>
+    </nav>
+    <div class="header-actions">
+      <button class="secondary-button" id="openAdmin" hidden>Admin dashboard</button>
+      <button class="secondary-button login-button" id="openLogin">Log in</button>
+      <button class="primary-button" id="openReport"><span>+</span> Report an item</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SAI UNIVERSITY COMMUNITY</p>
+        <h1>Help it find its way home.</h1>
+        <p>Report misplaced belongings or browse items found across campus.</p>
+      </div>
+      <div class="stats" aria-label="Portal statistics">
+        <div><strong id="lostCount">0</strong><span>Lost items</span></div>
+        <div><strong id="foundCount">0</strong><span>Found items</span></div>
+        <div><strong id="resolvedCount">0</strong><span>Resolved</span></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Search and filters">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.15A7.5 7.5 0 1 1 4 11.5a7.5 7.5 0 0 1 15 0Z"/></svg>
+        <input id="searchInput" type="search" placeholder="Search items or locations">
+      </label>
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="">All categories</option>
+        <option>Electronics</option>
+        <option>Documents</option>
+        <option>Clothing</option>
+        <option>Bags</option>
+        <option>Keys</option>
+        <option>Accessories</option>
+        <option>Other</option>
+      </select>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2 id="sectionTitle">Recent reports</h2>
+        <span id="resultCount">0 results</span>
+      </div>
+      <div class="item-grid" id="itemGrid"></div>
+    </section>
+  </main>
+
+  <dialog id="reportDialog">
+    <form id="reportForm" method="dialog">
+      <div class="dialog-header">
+        <div><p class="eyebrow">NEW REPORT</p><h2>Report an item</h2></div>
+        <button type="button" class="icon-button" data-close="reportDialog" aria-label="Close">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="wide">Item name<input name="title" required placeholder="e.g. Black wireless headphones"></label>
+        <label>Status<select name="status" required><option value="lost">Lost</option><option value="found">Found</option></select></label>
+        <label>Category<select name="category" required><option>Electronics</option><option>Documents</option><option>Clothing</option><option>Bags</option><option>Keys</option><option>Accessories</option><option>Other</option></select></label>
+        <label class="wide">Description<textarea name="description" required rows="3" placeholder="Describe distinctive features"></textarea></label>
+        <label>Location<input name="location" required placeholder="e.g. Library, 2nd floor"></label>
+        <label>Date<input name="date_reported" type="date" required></label>
+        <label>Your name<input name="reporter_name" required placeholder="Full name"></label>
+        <label>Contact<input name="reporter_contact" required placeholder="Email or phone"></label>
+        <label class="wide">Image URL <span>(optional)</span><input name="image_url" type="url" placeholder="https://..."></label>
+        <label class="wide">Upload image <span>(optional)</span><input id="imageUpload" type="file" accept="image/jpeg,image/png,image/gif,image/webp"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="secondary-button" data-close="reportDialog">Cancel</button><button class="primary-button" type="submit">Submit report</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog">
+    <div id="detailContent"></div>
+  </dialog>
+
+  <dialog id="loginDialog">
+    <form id="loginForm">
+      <div class="dialog-header">
+        <div><p class="eyebrow">SAI UNIVERSITY</p><h2>Campus login</h2></div>
+        <button type="button" class="icon-button" data-close="loginDialog" aria-label="Close">×</button>
+      </div>
+      <div class="role-tabs" aria-label="Login type">
+        <button type="button" class="role-tab active" data-role="student">Student</button>
+        <button type="button" class="role-tab" data-role="admin">Administrator</button>
+      </div>
+      <div class="login-fields">
+        <label>Campus email<input name="email" type="email" required placeholder="student@sai.edu" autocomplete="email"></label>
+        <label>Password<input name="password" type="password" required placeholder="Password" autocomplete="current-password"></label>
+      </div>
+      <button class="primary-button login-submit" type="submit">Log in</button>
+      <button type="button" class="register-link" id="openRegister">Create a student account</button>
+    </form>
+  </dialog>
+
+  <dialog id="adminDialog">
+    <div id="adminContent"></div>
+  </dialog>
+
+  <dialog id="registerDialog">
+    <form id="registerForm" class="registration-form">
+      <div class="dialog-header">
+        <div><p class="eyebrow">JOIN THE CAMPUS COMMUNITY</p><h2>Create account</h2></div>
+        <button type="button" class="icon-button" data-close="registerDialog" aria-label="Close">×</button>
+      </div>
+      <p class="form-intro">Create your student account to report and claim lost items.</p>
+      <div class="login-fields">
+        <label>Full name<input name="name" required minlength="2" placeholder="Enter your full name"></label>
+        <label>Campus email<input name="email" type="email" required placeholder="name@sai.edu" autocomplete="email"></label>
+        <label>Password<input name="password" type="password" required minlength="8" placeholder="Minimum 8 characters" autocomplete="new-password"></label>
+        <label>Confirm password<input name="confirm_password" type="password" required minlength="8" placeholder="Re-enter password" autocomplete="new-password"></label>
+      </div>
+      <label class="terms-check"><input type="checkbox" required> <span>I agree to follow the campus lost and found reporting guidelines.</span></label>
+      <button class="primary-button login-submit" type="submit">Create student account</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
