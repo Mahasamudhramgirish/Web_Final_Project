@@ -1,3 +1,4 @@
+
 # Campus Lost & Found Portal
 
 A complete web application for reporting lost items, browsing found items, submitting ownership claims, and tracking resolution status.
@@ -66,3 +67,4 @@ C:/Users/mahas/AppData/Local/Python/pythoncore-3.14-64/python.exe test_app.py
 - `Postman_Lost_and_Found.json`: importable API collection
 - `PROJECT_REPORT.md`: project report outline in markdown
 - `lost_and_found.db`: created after the first application run
+
